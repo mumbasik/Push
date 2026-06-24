@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Push Notifications</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+            background: #f4f4f9;
+        }
+
+        .block {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+
+        input, button {
+            display: block;
+            margin: 10px 0;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="block">
+        <h3>Register</h3>
+        <input type="text" id="username" placeholder="User name">
+        <input type="email" id="useremail" placeholder="Email">
+        <button onclick="registerUser()">Create user</button>
+        <p id="userStatus" style="color: green;"></p>
+    </div>
+
+    <div class="block">
+        <button id="subBtn" onclick="subscribeToPush()" disabled>Enable notifications in browser</button>
+    </div>
+
+    <div class="block">
+        <h3>Test</h3>
+        <input type="text" id="pushTitle" placeholder="Title" value="Some text">
+        <input type="text" id="pushMsg" placeholder="Message" value="Your ticket is booked">
+        <button onclick="sendTestPush()">Send me Push</button>
+        <button onclick="sendBroadcast()" style="background: #28a745;">Link to everyone</button>
+    </div>
+
+    <script src="/js/site.js"></script>
+</body>
+</html>
